@@ -8,3 +8,25 @@ export type Brand<BaseType, BrandName extends string> = BaseType & {
 };
 
 export type User = Brand<{ id: string; name: string }, "User">;
+
+export type UnpaidOrder = Brand<
+  {
+    status: "Unpaid";
+    id: string;
+    paidAt: null;
+    paymentMethod: null;
+  },
+  "Order"
+>;
+
+export type PaidOrder = Brand<
+  {
+    status: "Paid";
+    id: string;
+    paidAt: null;
+    paymentMethod: null;
+  },
+  "Order"
+>;
+
+export type Order = UnpaidOrder | PaidOrder;
